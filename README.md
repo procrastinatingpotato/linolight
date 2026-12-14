@@ -61,9 +61,28 @@ npm start
 4. **Candle labels.** Packed candles need a label with your name and address, net quantity, month and year of packing, and MRP (Legal Metrology rules). Add a burn-safety warning too.
 5. **Photos.** The product images are drawn in code (`components/ProductArt.tsx` and `components/Motif.tsx`). Swap in real photos once you have them.
 
-## Deploy
+## Deploy (Cloudflare)
 
-The simplest option is [Vercel](https://vercel.com): import this repository and keep the default settings. Any host that runs `next start` also works, such as Netlify or a small VPS.
+The site is built as plain HTML files (`npm run build:static`, output in `out/`). It is served by Cloudflare Workers using `wrangler.jsonc`.
+
+To connect it the first time, in the Cloudflare dashboard:
+
+1. Go to **Workers & Pages → Create → Import a repository**, and pick `linolight` on GitHub.
+2. Set the **Build command** to `npm run build:static`.
+3. Leave the **Deploy command** as `npx wrangler deploy`.
+4. Click **Deploy**.
+
+The site goes live at `https://linolight.<your-subdomain>.workers.dev`, and every push to `main` redeploys it. You can add your own domain later under the Worker's **Settings → Domains & Routes**.
+
+To check the Cloudflare version on your own computer:
+
+```bash
+npm run build:static
+```
+
+```bash
+npx wrangler dev
+```
 
 ## Where things live
 

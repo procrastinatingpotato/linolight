@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
-// Set PAGES_BASE_PATH (e.g. "/linolight") to build a static copy for GitHub Pages.
-// Leave it unset for Vercel or `npm start`.
-const pagesBase = process.env.PAGES_BASE_PATH;
+// STATIC_EXPORT=1 builds plain HTML files into `out/` (used for Cloudflare).
+// Leave it unset for `npm start` or Vercel.
+const staticExport = Boolean(process.env.STATIC_EXPORT);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  ...(pagesBase !== undefined ? { output: "export", basePath: pagesBase, trailingSlash: true } : {}),
+  ...(staticExport ? { output: "export", trailingSlash: true } : {}),
 };
 
 export default nextConfig;
