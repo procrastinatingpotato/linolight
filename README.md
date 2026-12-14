@@ -1,0 +1,74 @@
+# Lino & Loom
+
+Website for Lino & Loom, a hand-carved linocut studio in India. One carving, printed on paper and cloth.
+
+Built with Next.js (App Router), React and TypeScript. No database and no payment provider yet. Every page is generated as static HTML.
+
+## What makes it different: carve to reveal
+
+- **Home hero.** The page opens as a solid indigo lino block. Moving the cursor carves it away with a gouge, and lino chips fly off. On phones, scrolling or tapping does the carving. Once about a quarter of the block is cut, it peels off. Visitors can also press "Skip carving".
+- **Section and product reveals.** Sections are revealed by a zig-zag gouge cut as they scroll into view.
+- **Mirrored block view.** On product pages, "Show the carved block" flips the art to show the block as it was carved, back to front.
+- **Accessibility fallbacks.** Visitors who have reduced motion turned on, or who browse without JavaScript, see the page directly with no block. Tabbing into the hero also clears it.
+
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Hero, collections, featured pieces, four steps, gifting banner |
+| `/shop` | Every product, with filters for collection and type and a sort order (kept in the URL) |
+| `/shop/[slug]` | Product page with colour, quantity and "Add to bag" |
+| `/how-its-made` | The process, the block compared with the print, and care notes |
+| `/gifting` | Bulk and corporate orders, with an enquiry form |
+| `/contact` | Contact form, plus shipping and returns questions |
+| `/bag` | The full bag |
+
+## The bag (demo checkout)
+
+- The bag works: add, change quantity and remove. It is saved in the visitor's browser (localStorage).
+- **There is no online payment yet.** "Order on WhatsApp" opens a WhatsApp chat with the order already typed in.
+- When you are ready for card and UPI payments, connect a gateway (for example Razorpay or Cashfree) in `components/BagView.tsx`.
+
+## Run it locally
+
+Needs Node.js 20 or later.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+To test the production build:
+
+```bash
+npm run build
+```
+
+```bash
+npm start
+```
+
+## Before going live
+
+1. **Business details.** Fill in `lib/site.ts`: email address, Instagram handle and WhatsApp number. Each one is marked `TODO`. The forms send to that email address and WhatsApp number.
+2. **Products and stock.** Prices, edition sizes and the "left" counts in `lib/products.ts` are sample data. Update them to match real stock.
+3. **Shipping and returns.** The policy text on `/contact` and the shipping charges in `lib/site.ts` (free above ₹999, otherwise ₹99) are drafts. Confirm them first.
+4. **Photos.** The product images are drawn in code (`components/ProductArt.tsx` and `components/Motif.tsx`). Swap in real photos once you have them.
+
+## Deploy
+
+The simplest option is [Vercel](https://vercel.com): import this repository and keep the default settings. Any host that runs `next start` also works, such as Netlify or a small VPS.
+
+## Where things live
+
+- `app/`: pages and global styles (`app/globals.css`)
+- `components/CarveCover.tsx`: the hero carving (canvas)
+- `components/CarveReveal.tsx`: the zig-zag reveal on scroll
+- `components/Cart.tsx`: bag state
+- `lib/products.ts`: the catalogue
+- `lib/site.ts`: business details and shipping rules
