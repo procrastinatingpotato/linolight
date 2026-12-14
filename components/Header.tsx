@@ -30,9 +30,9 @@ export function Header() {
   return (
     <header className="site-head">
       <div className="wrap site-head__row">
-        <Link href="/" className="brand" aria-label="Lino & Loom, home">
+        <Link href="/" className="brand" aria-label="Lino & Light, home">
           <Logo />
-          <span className="brand__name">Lino &amp; Loom</span>
+          <span className="brand__name">Lino &amp; Light</span>
         </Link>
 
         <nav aria-label="Main" className={`site-nav${menu ? " is-open" : ""}`} id="site-nav">

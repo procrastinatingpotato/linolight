@@ -22,7 +22,7 @@ type Cart = {
 };
 
 const CartContext = createContext<Cart | null>(null);
-const KEY = "lino-loom-bag-v1";
+const KEY = "lino-light-bag-v1";
 const lineKey = (l: Line) => `${l.slug}${l.variant ? `:${l.variant}` : ""}`;
 
 export function CartProvider({ children }: { children: React.ReactNode }) {

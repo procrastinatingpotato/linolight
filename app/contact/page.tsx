@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Lino & Loom, and read about shipping, returns and orders.",
+  description: "Get in touch with Lino & Light, and read about shipping, returns and orders.",
 };
 
 export default function ContactPage() {
@@ -66,6 +66,13 @@ export default function ContactPage() {
             <details>
               <summary>How are prints packed?</summary>
               <p>Flat, between card, in a rigid mailer, so they arrive without creases.</p>
+            </details>
+            <details>
+              <summary>Will candles melt in transit?</summary>
+              <p>
+                Soy wax softens in strong heat, so candles are packed upright with padding and shipped early in the week to
+                avoid sitting in a warehouse over the weekend. If one arrives melted or cracked, we&apos;ll replace it.
+              </p>
             </details>
             <details>
               <summary>Can I return something?</summary>

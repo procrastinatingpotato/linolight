@@ -1,6 +1,6 @@
-# Lino & Loom
+# Lino & Light
 
-Website for Lino & Loom, a hand-carved linocut studio in India. One carving, printed on paper and cloth.
+Website for Lino & Light, a hand-carved linocut studio in India. One carving, on paper, cloth and candlelight: art prints, cards, textiles and hand-poured soy candles wrapped in linocut labels.
 
 Built with Next.js (App Router), React and TypeScript. No database and no payment provider yet. Every page is generated as static HTML.
 
@@ -56,9 +56,10 @@ npm start
 ## Before going live
 
 1. **Business details.** Fill in `lib/site.ts`: email address, Instagram handle and WhatsApp number. Each one is marked `TODO`. The forms send to that email address and WhatsApp number.
-2. **Products and stock.** Prices, edition sizes and the "left" counts in `lib/products.ts` are sample data. Update them to match real stock.
-3. **Shipping and returns.** The policy text on `/contact` and the shipping charges in `lib/site.ts` (free above ₹999, otherwise ₹99) are drafts. Confirm them first.
-4. **Photos.** The product images are drawn in code (`components/ProductArt.tsx` and `components/Motif.tsx`). Swap in real photos once you have them.
+2. **Products and stock.** Prices, candle scents, burn times, edition sizes and the "left" counts in `lib/products.ts` are sample data. Update them to match real stock.
+3. **Shipping and returns.** The policy text on `/contact` (including the note on candles melting in transit) and the shipping charges in `lib/site.ts` (free above ₹999, otherwise ₹99) are drafts. Confirm them first.
+4. **Candle labels.** Packed candles need a label with your name and address, net quantity, month and year of packing, and MRP (Legal Metrology rules). Add a burn-safety warning too.
+5. **Photos.** The product images are drawn in code (`components/ProductArt.tsx` and `components/Motif.tsx`). Swap in real photos once you have them.
 
 ## Deploy
 

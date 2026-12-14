@@ -110,6 +110,23 @@ export function ProductArt({ type, motif, variant, label, className }: Props) {
             <rect x="58" y="248" width="184" height="4" fill={INDIGO} />
           </>
         );
+      case "candle":
+        return (
+          <>
+            <circle cx="150" cy="58" r="38" fill={MADDER} opacity="0.1" />
+            <path d="M150 34 C162 52 166 66 150 84 C134 66 138 52 150 34 Z" fill={MADDER} />
+            <path d="M150 56 C155 64 156 72 150 80 C144 72 145 64 150 56 Z" fill={PAPER} />
+            <path d="M150 84 V100" stroke="#2B2B2B" strokeWidth="3" strokeLinecap="round" />
+            <rect x="88" y="92" width="124" height="170" rx="14" fill="#E4DED0" stroke="#C9C1AE" strokeWidth="2" />
+            <rect x="96" y="100" width="108" height="154" rx="9" fill="#F7F1E3" />
+            <rect x="88" y="150" width="124" height="94" fill={INDIGO} />
+            <rect x="88" y="150" width="124" height="5" fill={MADDER} />
+            <g transform="translate(115 160) scale(0.35)">
+              <MotifShapes id={motif} inks={{ ink: "#F4F2EC", accent: MADDER, paper: INDIGO }} />
+            </g>
+            <rect x="98" y="104" width="6" height="40" rx="3" fill="#FFFFFF" opacity="0.6" />
+          </>
+        );
       case "wrap":
         return (
           <>

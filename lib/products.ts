@@ -1,6 +1,6 @@
 import type { MotifId } from "@/components/Motif";
 
-export type ProductType = "print" | "tote" | "cushion" | "cards" | "notebook" | "towel" | "wrap";
+export type ProductType = "print" | "tote" | "cushion" | "cards" | "notebook" | "towel" | "wrap" | "candle";
 
 export type Collection = {
   slug: string;
@@ -71,6 +71,7 @@ export const typeNames: Record<ProductType, string> = {
   notebook: "Notebooks",
   towel: "Tea towels",
   wrap: "Gift wrap",
+  candle: "Candles",
 };
 
 const collectionOf = (motif: MotifId) => collections.find((c) => c.motifs.includes(motif))!.slug;
@@ -223,6 +224,28 @@ function wrap(motif: MotifId, left: number): Product {
   };
 }
 
+function candle(motif: MotifId, scent: string, left: number): Product {
+  return {
+    slug: `${motif}-candle`,
+    name: `${motifNames[motif]} candle`,
+    type: "candle",
+    motif,
+    collection: collectionOf(motif),
+    price: 950,
+    summary:
+      "Soy wax poured by hand into a reusable glass jar, wrapped in a label printed from the same carved block as the art print.",
+    details: [
+      ["Scent", scent],
+      ["Wax", "Soy wax, 200 g"],
+      ["Burn time", "About 40 hours"],
+      ["Wick", "Unbleached cotton"],
+      ["Jar", "Reusable glass, 8 × 9 cm"],
+    ],
+    run: 40,
+    left,
+  };
+}
+
 export const products: Product[] = [
   print("chai", 18),
   print("rickshaw", 22),
@@ -243,11 +266,14 @@ export const products: Product[] = [
   towel("chai", 33),
   wrap("peacock", 52),
   wrap("marigold", 47),
+  candle("chai", "Masala chai: cardamom, ginger and black tea", 26),
+  candle("marigold", "Marigold and sandalwood", 11),
+  candle("umbrella", "First rain: wet earth and vetiver", 34),
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-export const featured = ["chai-tote", "marigold-a4-print", "umbrella-card-set", "marigold-cushion-cover"]
+export const featured = ["chai-tote", "marigold-a4-print", "umbrella-card-set", "marigold-candle"]
   .map(getProduct)
   .filter((p): p is Product => Boolean(p));
 

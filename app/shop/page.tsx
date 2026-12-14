@@ -15,7 +15,7 @@ export default function ShopPage() {
         <div className="wrap">
           <p className="eyebrow">The shop</p>
           <h1>Everything we&apos;ve carved</h1>
-          <p className="lede">Prints in numbered editions, and paper goods and textiles in small batches. When a run sells out, it&apos;s gone.</p>
+          <p className="lede">Prints in numbered editions, and paper goods, textiles and candles in small batches. When a run sells out, it&apos;s gone.</p>
           <CutLine />
         </div>
       </div>

@@ -5,19 +5,19 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Gifting and bulk orders",
-  description: "Custom linocut card sets, printed totes and gift boxes for Diwali, weddings and corporate gifting.",
+  description: "Custom linocut card sets, printed totes, candles and gift boxes for Diwali, weddings and corporate gifting.",
 };
 
 const offers = [
   {
     motif: "marigold" as const,
     title: "Festival and corporate gifts",
-    text: "Card sets, totes and gift boxes for your team or clients, with your message on a printed card. Best ordered by early September for Diwali.",
+    text: "Card sets, candles, totes and gift boxes for your team or clients, with your message on a printed card. Best ordered by early September for Diwali.",
   },
   {
     motif: "lotus" as const,
     title: "Weddings",
-    text: "Invitation inserts, thank-you cards and return-gift totes printed from one design, in your colours where the inks allow.",
+    text: "Invitation inserts, thank-you cards, return-gift totes and candles printed from one design, in your colours where the inks allow.",
   },
   {
     motif: "chai" as const,

@@ -9,11 +9,11 @@ export function Footer() {
     <footer className="site-foot">
       <div className="wrap site-foot__grid">
         <div className="site-foot__brand">
-          <Link href="/" className="brand brand--light" aria-label="Lino & Loom, home">
+          <Link href="/" className="brand brand--light" aria-label="Lino & Light, home">
             <Logo />
-            <span className="brand__name">Lino &amp; Loom</span>
+            <span className="brand__name">Lino &amp; Light</span>
           </Link>
-          <p>One carving, printed on paper and cloth. {site.tagline}.</p>
+          <p>One carving, on paper, cloth and candlelight. {site.tagline}.</p>
           <SignUp />
         </div>
         <nav aria-label="Collections">
@@ -32,6 +32,7 @@ export function Footer() {
             <li><Link href="/shop?type=print">Art prints</Link></li>
             <li><Link href="/shop?type=cards">Cards and paper</Link></li>
             <li><Link href="/shop?type=tote">Textiles</Link></li>
+            <li><Link href="/shop?type=candle">Candles</Link></li>
             <li><Link href="/gifting">Gifting and bulk orders</Link></li>
           </ul>
         </nav>

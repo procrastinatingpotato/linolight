@@ -10,6 +10,7 @@ const tickerWords = [
   "Carved by hand",
   "Numbered editions",
   "Printed on paper and cloth",
+  "Hand-poured soy candles",
   "Small batches",
   "Shipped across India",
   "Two inks: indigo and madder",
@@ -24,11 +25,11 @@ export default function Home() {
             <div className="hero__copy">
               <p className="eyebrow">Hand-carved in India</p>
               <h1 id="hero-title">
-                One carving. Printed on <em>paper</em> and <em>cloth</em>.
+                One carving. On <em>paper</em>, <em>cloth</em> and <em>candlelight</em>.
               </h1>
               <p className="lede">
                 Every design starts as a block of lino carved by hand. We print it as a numbered art print, a card and a
-                cotton tote, so you can collect the whole story.
+                cotton tote, and wrap it around a hand-poured candle, so you can collect the whole story.
               </p>
               <div className="hero__ctas">
                 <Link href="/shop" className="btn btn--ink">
@@ -70,7 +71,7 @@ export default function Home() {
               <h2 id="coll-title">Everyday India, cut in bold lines</h2>
               <CutLine />
             </div>
-            <p>Each collection has two designs. Each design is carved once and printed on paper, card and cloth.</p>
+            <p>Each collection has two designs. Each design is carved once, printed on paper, card and cloth, and wrapped around a candle.</p>
           </div>
           <div className="collections">
             {collections.map((c, i) => (

@@ -6,7 +6,7 @@ import { CutLine, StepIcon, steps } from "@/components/Bits";
 
 export const metadata: Metadata = {
   title: "How it's made",
-  description: "How a Lino & Loom design goes from sketch to carved block to hand-pulled print on paper and cloth.",
+  description: "How a Lino & Light design goes from sketch to carved block to hand-pulled print on paper, cloth and candle labels.",
 };
 
 const block = { ink: "#5A4A33", accent: "#5A4A33", paper: "#B49A76" };
@@ -79,7 +79,7 @@ export default function HowPage() {
       <section className="section" aria-labelledby="cloth-title">
         <div className="wrap split">
           <div className="prose">
-            <p className="eyebrow">Paper and cloth</p>
+            <p className="eyebrow">Paper, cloth and candles</p>
             <h2 id="cloth-title">The same block, many surfaces</h2>
             <p>
               Prints are pulled on handmade cotton-rag paper. Cards and gift wrap use off-white card and recycled kraft.
@@ -91,6 +91,10 @@ export default function HowPage() {
             <p>
               Smaller blocks are carved as tiles and repeated across the cloth, which is how a single marigold becomes a
               whole cushion cover.
+            </p>
+            <p>
+              For candles, the block is printed on a paper label that wraps a reusable glass jar. The soy wax is poured
+              by hand in small batches and left to cure for two weeks before it ships.
             </p>
           </div>
           <div className="prose">
@@ -122,6 +126,14 @@ export default function HowPage() {
             <details>
               <summary>Totes, cushion covers and tea towels</summary>
               <p>Wash cold, inside out, with mild detergent. No bleach. Dry in the shade and iron on the reverse.</p>
+            </details>
+            <details>
+              <summary>Candles</summary>
+              <p>
+                Trim the wick to about 5 mm before each burn and burn for up to 4 hours at a time. On the first burn, let
+                the melted wax reach the edge of the jar. Never leave a lit candle alone, and keep it away from children,
+                pets and curtains. Once the wax is gone, wash the jar and use it again.
+              </p>
             </details>
             <details>
               <summary>Notebooks and cards</summary>
