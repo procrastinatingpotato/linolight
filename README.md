@@ -9,6 +9,7 @@ Built with Next.js (App Router), React and TypeScript. No database and no paymen
 - **Home hero.** The page opens as a solid indigo lino block. Moving the cursor carves it away with a gouge, and lino chips fly off. On phones, scrolling or tapping does the carving. Once about a quarter of the block is cut, it peels off. Visitors can also press "Skip carving".
 - **Section and product reveals.** Sections are revealed by a zig-zag gouge cut as they scroll into view.
 - **Mirrored block view.** On product pages, "Show the carved block" flips the art to show the block as it was carved, back to front.
+- **"What brings you here?"** The hero asks whether the visitor is shopping, carving lino or making candles. The answer is remembered in the browser and changes which sections the home page and the Make page show first. A bar under the header lets visitors switch or go back to everything. Nothing is ever hidden.
 - **Accessibility fallbacks.** Visitors who have reduced motion turned on, or who browse without JavaScript, see the page directly with no block. Tabbing into the hero also clears it.
 
 ## Pages
@@ -16,8 +17,9 @@ Built with Next.js (App Router), React and TypeScript. No database and no paymen
 | Route | What it is |
 | --- | --- |
 | `/` | Hero, collections, featured pieces, four steps, gifting banner |
-| `/shop` | Every product, with filters for collection and type and a sort order (kept in the URL) |
-| `/shop/[slug]` | Product page with colour, quantity and "Add to bag" |
+| `/shop` | Every finished piece (prints, textiles, candles), with filters for collection and type and a sort order (kept in the URL) |
+| `/shop/[slug]` | Product page with colour, quantity and "Add to bag" (supplies too) |
+| `/make` | Linocut and candle-making supplies and starter kits |
 | `/how-its-made` | The process, the block compared with the print, and care notes |
 | `/gifting` | Bulk and corporate orders, with an enquiry form |
 | `/contact` | Contact form, plus shipping and returns questions |
@@ -56,7 +58,7 @@ npm start
 ## Before going live
 
 1. **Business details.** Fill in `lib/site.ts`: email address, Instagram handle and WhatsApp number. Each one is marked `TODO`. The forms send to that email address and WhatsApp number.
-2. **Products and stock.** Prices, candle scents, burn times, edition sizes and the "left" counts in `lib/products.ts` are sample data. Update them to match real stock.
+2. **Products and stock.** Prices, candle scents, burn times, supply contents and sizes, edition sizes and the "left" counts in `lib/products.ts` are sample data. Update them to match real stock.
 3. **Shipping and returns.** The policy text on `/contact` (including the note on candles melting in transit) and the shipping charges in `lib/site.ts` (free above ₹999, otherwise ₹99) are drafts. Confirm them first.
 4. **Candle labels.** Packed candles need a label with your name and address, net quantity, month and year of packing, and MRP (Legal Metrology rules). Add a burn-safety warning too.
 5. **Photos.** The product images are drawn in code (`components/ProductArt.tsx` and `components/Motif.tsx`). Swap in real photos once you have them.
@@ -89,6 +91,7 @@ npx wrangler dev
 - `app/`: pages and global styles (`app/globals.css`)
 - `components/CarveCover.tsx`: the hero carving (canvas)
 - `components/CarveReveal.tsx`: the zig-zag reveal on scroll
+- `components/Path.tsx`: the shopping / linocut / candle-making choice
 - `components/Cart.tsx`: bag state
 - `lib/products.ts`: the catalogue
 - `lib/site.ts`: business details and shipping rules

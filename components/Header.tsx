@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "./Cart";
 import { Logo } from "./Logo";
+import { getProduct } from "@/lib/products";
 
 const nav = [
   { href: "/shop", label: "Shop" },
+  { href: "/make", label: "Make" },
   { href: "/how-its-made", label: "How it's made" },
   { href: "/gifting", label: "Gifting" },
   { href: "/contact", label: "Contact" },
@@ -20,6 +22,8 @@ export function Header() {
   const [bump, setBump] = useState(false);
 
   useEffect(() => setMenu(false), [path]);
+  // Supply product pages live under /shop/ but belong to Make.
+  const section = path.startsWith("/shop/") && getProduct(path.split("/")[2])?.craft ? "/make" : path;
   useEffect(() => {
     if (!count) return;
     setBump(true);
@@ -37,7 +41,7 @@ export function Header() {
 
         <nav aria-label="Main" className={`site-nav${menu ? " is-open" : ""}`} id="site-nav">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>
+            <Link key={n.href} href={n.href} aria-current={section.startsWith(n.href) ? "page" : undefined}>
               {n.label}
             </Link>
           ))}

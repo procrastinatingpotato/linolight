@@ -5,7 +5,7 @@ import { useCart } from "./Cart";
 import { ProductArt } from "./ProductArt";
 import { QtyStepper } from "./QtyStepper";
 import { CarveReveal } from "./CarveReveal";
-import { rupees, type Product } from "@/lib/products";
+import { rupees, stockLine, type Product } from "@/lib/products";
 import { site } from "@/lib/site";
 
 /** Product picture, options and the add-to-bag action, kept together so the picture follows the chosen colour. */
@@ -24,16 +24,18 @@ export function ProductBuy({ product }: { product: Product }) {
             <ProductArt type={product.type} motif={product.motif} variant={variant} label={`${product.name}${variant ? `, ${variant}` : ""}`} />
           </div>
         </CarveReveal>
-        <button type="button" className="link-btn pdp__flip" aria-pressed={mirror} onClick={() => setMirror((m) => !m)}>
-          {mirror ? "Show the print" : "Show the carved block (mirrored)"}
-        </button>
+        {!product.craft && (
+          <button type="button" className="link-btn pdp__flip" aria-pressed={mirror} onClick={() => setMirror((m) => !m)}>
+            {mirror ? "Show the print" : "Show the carved block (mirrored)"}
+          </button>
+        )}
       </div>
 
       <div className="pdp__buy">
         <div className="pdp__price">
           <span>{rupees(product.price)}</span>
           <span className="pdp__stock">
-            {product.type === "print" ? `Edition of ${product.run}` : `Batch of ${product.run}`} · {product.left} left
+            {stockLine(product)}
           </span>
         </div>
 

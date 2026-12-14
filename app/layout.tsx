@@ -4,6 +4,7 @@ import { CartProvider } from "@/components/Cart";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BagDrawer } from "@/components/BagDrawer";
+import { PathBar, PathProvider, pathBootScript } from "@/components/Path";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,8 +18,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: pathBootScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -34,12 +36,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <PathProvider>
         <CartProvider>
           <Header />
+          <PathBar />
           <main id="main">{children}</main>
           <Footer />
           <BagDrawer />
         </CartProvider>
+        </PathProvider>
       </body>
     </html>
   );

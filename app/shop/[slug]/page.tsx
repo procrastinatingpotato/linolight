@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductBuy } from "@/components/AddToBag";
 import { ProductCard } from "@/components/ProductCard";
-import { collections, getProduct, products, typeNames } from "@/lib/products";
+import { collections, craftNames, getProduct, products, typeLabel } from "@/lib/products";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -21,8 +21,15 @@ export default async function ProductPage({ params }: Params) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
-  const collection = collections.find((c) => c.slug === product.collection)!;
-  const more = products.filter((p) => p.collection === product.collection && p.slug !== product.slug).slice(0, 4);
+  const collection = collections.find((c) => c.slug === product.collection);
+  const craft = product.craft ? craftNames[product.craft] : undefined;
+  // Where this product lives: a collection in the shop, or a craft on the Make page.
+  const home = craft
+    ? { root: { href: "/make", label: "Make" }, href: `/make#${product.craft === "lino" ? "lino" : "candles"}`, name: craft.name, story: craft.story }
+    : { root: { href: "/shop", label: "Shop" }, href: `/shop?collection=${collection!.slug}`, name: collection!.name, story: collection!.story };
+  const more = products
+    .filter((p) => (craft ? p.craft === product.craft : p.collection === product.collection) && p.slug !== product.slug)
+    .slice(0, 4);
 
   return (
     <>
@@ -30,16 +37,16 @@ export default async function ProductPage({ params }: Params) {
         <nav aria-label="Breadcrumb">
           <ol className="crumbs">
             <li>
-              <Link href="/shop">Shop</Link>
+              <Link href={home.root.href}>{home.root.label}</Link>
             </li>
             <li>
-              <Link href={`/shop?collection=${collection.slug}`}>{collection.name}</Link>
+              <Link href={home.href}>{home.name}</Link>
             </li>
             <li aria-current="page">{product.name}</li>
           </ol>
         </nav>
         <p className="eyebrow" style={{ marginTop: 24 }}>
-          {typeNames[product.type].replace(/s$/, "")} · {collection.name}
+          {typeLabel[product.type]} · {home.name}
         </p>
         <h1 style={{ fontSize: "clamp(40px, 6vw, 72px)", margin: "8px 0 32px", letterSpacing: "-0.035em" }}>{product.name}</h1>
 
@@ -47,9 +54,9 @@ export default async function ProductPage({ params }: Params) {
 
         <div className="pdp-info">
           <div className="prose">
-            <h2>About this piece</h2>
+            <h2>{craft ? "About this" : "About this piece"}</h2>
             <p>{product.summary}</p>
-            <p>{collection.story}</p>
+            <p>{home.story}</p>
           </div>
           <div>
             <h2>Details</h2>
@@ -69,7 +76,7 @@ export default async function ProductPage({ params }: Params) {
         <section className="section" aria-labelledby="more-title">
           <div className="wrap">
             <div className="section__head">
-              <h2 id="more-title">More from {collection.name}</h2>
+              <h2 id="more-title">{craft ? `More ${craft.name.toLowerCase()}` : `More from ${home.name}`}</h2>
             </div>
             <div className="grid">
               {more.map((p, i) => (

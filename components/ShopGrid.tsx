@@ -1,10 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { collections, products, typeNames, type ProductType } from "@/lib/products";
+import { candleRange, collections, shopProducts, shopTypes, typeNames } from "@/lib/products";
 import { ProductCard } from "./ProductCard";
 
-const types = Object.keys(typeNames) as ProductType[];
 const sorts = [
   { id: "featured", label: "Featured" },
   { id: "low", label: "Price: low to high" },
@@ -27,8 +26,10 @@ export function ShopGrid() {
     router.replace(q ? `/shop?${q}` : "/shop", { scroll: false });
   };
 
-  let list = products.filter(
-    (p) => (collection === "all" || p.collection === collection) && (type === "all" || p.type === type),
+  let list = shopProducts.filter(
+    (p) =>
+      (collection === "all" || p.collection === collection) &&
+      (type === "all" || p.type === type || (type === "candles" && candleRange.includes(p))),
   );
   if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
   if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
@@ -52,7 +53,8 @@ export function ShopGrid() {
             <span>Product</span>
             <select value={type} onChange={(e) => set("type", e.target.value)}>
               <option value="all">All products</option>
-              {types.map((t) => (
+              <option value="candles">All candles</option>
+              {shopTypes.map((t) => (
                 <option key={t} value={t}>
                   {typeNames[t]}
                 </option>
