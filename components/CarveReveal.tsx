@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState } from "react";
 export function CarveReveal({
   children,
   className = "",
-  ink = "#1F2A5C",
+  ink = "#141414",
   delay = 0,
   passes = 7,
 }: {

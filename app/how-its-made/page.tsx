@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "How a Lino & Light design goes from sketch to carved block to hand-pulled print on paper, cloth and candle labels.",
 };
 
-const block = { ink: "#5A4A33", accent: "#5A4A33", paper: "#B49A76" };
+const block = { ink: "#3A3A3A", accent: "#3A3A3A", paper: "#A8A49C" };
 
 export default function HowPage() {
   return (
@@ -39,7 +39,7 @@ export default function HowPage() {
           </div>
           <div className="mirror-demo">
             <figure>
-              <CarveReveal className="block" ink="#8E7656" passes={6}>
+              <CarveReveal className="block" ink="#6B6B6B" passes={6}>
                 <Motif id="rickshaw" inks={block} mirrored label="The carved block, mirrored" />
               </CarveReveal>
               <figcaption>The carved block</figcaption>

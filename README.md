@@ -6,11 +6,15 @@ Built with Next.js (App Router), React and TypeScript. No database and no paymen
 
 ## What makes it different: carve to reveal
 
-- **Home hero.** The page opens as a solid indigo lino block. Moving the cursor carves it away with a gouge, and lino chips fly off. On phones, scrolling or tapping does the carving. Once about a quarter of the block is cut, it peels off. Visitors can also press "Skip carving".
+- **Home hero.** The page opens as a solid black lino block. Moving the cursor carves it away with a gouge, and lino chips fly off. On phones, scrolling or tapping does the carving. Once about a quarter of the block is cut, it peels off. Visitors can also press "Skip carving".
 - **Section and product reveals.** Sections are revealed by a zig-zag gouge cut as they scroll into view.
 - **Mirrored block view.** On product pages, "Show the carved block" flips the art to show the block as it was carved, back to front.
 - **"What brings you here?"** The hero asks whether the visitor is shopping, carving lino or making candles. The answer is remembered in the browser and changes which sections the home page and the Make page show first. A bar under the header lets visitors switch or go back to everything. Nothing is ever hidden.
 - **Accessibility fallbacks.** Visitors who have reduced motion turned on, or who browse without JavaScript, see the page directly with no block. Tabbing into the hero also clears it.
+
+## Look
+
+Minimal and monochrome: one near-black ink (`#141414`) on warm paper (`#F4F2ED`), with three greys. Headings use Instrument Serif and body text uses Inter, both from Google Fonts. The colour tokens are at the top of `app/globals.css`, and the "Minimal monochrome" block at the end of that file holds the square-edged, hairline styling.
 
 ## Pages
 

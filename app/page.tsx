@@ -7,16 +7,6 @@ import { CutLine, StepIcon, steps } from "@/components/Bits";
 import { PathChooser, PathOrder } from "@/components/Path";
 import { candleRange, collections, featured, getProduct, motifNames, suppliesFor, type Product } from "@/lib/products";
 
-const tickerWords = [
-  "Carved by hand",
-  "Numbered editions",
-  "Printed on paper and cloth",
-  "Hand-poured soy candles",
-  "Kits to make your own",
-  "Shipped across India",
-  "Two inks: indigo and madder",
-];
-
 const pick = (...slugs: string[]) => slugs.map(getProduct).filter((p): p is Product => Boolean(p));
 
 function Grid({ items }: { items: Product[] }) {
@@ -105,7 +95,7 @@ const sections = {
       <div className="wrap">
         <div className="section__head">
           <div>
-            <p className="eyebrow" style={{ color: "#F6B79F" }}>
+            <p className="eyebrow" style={{ color: "#A8A49C" }}>
               From block to print
             </p>
             <h2 id="how-title">Four steps, no shortcuts</h2>
@@ -198,7 +188,7 @@ const sections = {
           <Link href="/gifting" className="btn btn--paper">
             Ask about bulk orders
           </Link>
-          <Motif id="marigold" className="banner__motif" inks={{ ink: "#fff", accent: "#fff", paper: "#C8502A" }} />
+          <Motif id="marigold" className="banner__motif" inks={{ ink: "#fff", accent: "#fff", paper: "#141414" }} />
         </div>
       </div>
     </section>
@@ -241,16 +231,6 @@ export default function Home() {
           </div>
         </section>
       </CarveCover>
-
-      <div className="ticker" aria-label="What makes each piece">
-        <div className="ticker__track">
-          {[...tickerWords, ...tickerWords].map((w, i) => (
-            <span key={i} aria-hidden={i >= tickerWords.length ? true : undefined}>
-              {w}
-            </span>
-          ))}
-        </div>
-      </div>
 
       <div id="for-you" className="flow">
         <PathOrder sections={sections} order={order} />

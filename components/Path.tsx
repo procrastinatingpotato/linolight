@@ -83,12 +83,12 @@ export function PathIcon({ id }: { id: PathId }) {
           <rect x="6" y="22" width="28" height="12" rx="2" fill="currentColor" opacity="0.14" stroke="currentColor" strokeWidth="2.4" />
           <path d="M11 28q4-4 8 0t8 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           <path d="M27 5l-9 13" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-          <path d="M18 18l-2 3" stroke="#C8502A" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M18 18l-2 3" stroke="#141414" strokeWidth="2.4" strokeLinecap="round" />
         </>
       )}
       {id === "candle" && (
         <>
-          <path d="M20 4c4 5 5 9 0 13c-5-4-4-8 0-13z" fill="#C8502A" />
+          <path d="M20 4c4 5 5 9 0 13c-5-4-4-8 0-13z" fill="#141414" />
           <path d="M20 17v4" stroke="currentColor" strokeWidth="2" />
           <rect x="11" y="21" width="18" height="15" rx="3" fill="currentColor" opacity="0.14" stroke="currentColor" strokeWidth="2.4" />
         </>

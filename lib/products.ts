@@ -61,7 +61,7 @@ export const collections: Collection[] = [
     name: "Chai & Chaos",
     line: "Cutting chai and auto-rickshaws from the street corner.",
     story:
-      "The noise and warmth of an Indian street, cut down to two inks: a ribbed glass of tea and the three-wheeler that gets everyone home.",
+      "The noise and warmth of an Indian street, cut down to black ink and bare paper: a ribbed glass of tea and the three-wheeler that gets everyone home.",
     motifs: ["chai", "rickshaw"],
   },
   {
@@ -160,8 +160,8 @@ export const shopTypes = (Object.keys(typeNames) as ProductType[]).filter((t) =>
 const collectionOf = (motif: MotifId) => collections.find((c) => c.motifs.includes(motif))!.slug;
 
 const bagColours: Variant[] = [
-  { id: "natural", name: "Natural", swatch: "#EFE7D3" },
-  { id: "indigo", name: "Indigo", swatch: "#1F2A5C" },
+  { id: "natural", name: "Natural", swatch: "#ECE9E2" },
+  { id: "black", name: "Black", swatch: "#141414" },
 ];
 
 function print(motif: MotifId, left: number): Product {
@@ -215,10 +215,10 @@ function cushion(motif: MotifId, left: number): Product {
     motif,
     collection: collectionOf(motif),
     price: 1100,
-    summary: "An all-over repeat carved as one small tile and printed across indigo cotton. Hidden zip, insert not included.",
+    summary: "An all-over repeat carved as one small tile and printed in white across black cotton. Hidden zip, insert not included.",
     details: [
       ["Size", "16 × 16 in (40 × 40 cm)"],
-      ["Material", "100% cotton, indigo-dyed"],
+      ["Material", "100% cotton, black"],
       ["Closure", "Hidden zip"],
       ["Care", "Cold wash, dry in shade"],
     ],
@@ -259,7 +259,7 @@ function notebook(motif: MotifId, left: number): Product {
     details: [
       ["Size", "A5, 14.8 × 21 cm"],
       ["Pages", "120 plain, recycled paper"],
-      ["Cover", "Hand-printed on indigo board"],
+      ["Cover", "Printed in white ink on black board"],
       ["Binding", "Thread-sewn, lies flat"],
     ],
     run: 60,
@@ -379,7 +379,7 @@ function giftBox(motif: MotifId, name: string, left: number): Product {
     collection: collectionOf(motif),
     price: 1850,
     summary:
-      "A 200 g candle and a set of five cards from the same block, packed in a kraft box tied with a madder ribbon. Ready to give.",
+      "A 200 g candle and a set of five cards from the same block, packed in a kraft box tied with a black ribbon. Ready to give.",
     details: [
       ["Contents", "1 candle (200 g) and 5 cards with envelopes"],
       ["Box", "Kraft card with a printed lid"],
@@ -394,9 +394,9 @@ type Supply = Omit<Product, "collection" | "run"> & { craft: Craft };
 const supply = (s: Supply): Product => ({ ...s, run: 0 });
 
 const inkColours: Variant[] = [
-  { id: "indigo", name: "Indigo", swatch: "#1F2A5C" },
-  { id: "madder", name: "Madder", swatch: "#C8502A" },
-  { id: "carbon", name: "Carbon black", swatch: "#222222" },
+  { id: "black", name: "Carbon black", swatch: "#141414" },
+  { id: "grey", name: "Warm grey", swatch: "#6B6B6B" },
+  { id: "white", name: "Opaque white", swatch: "#FBFAF7" },
 ];
 
 const supplies: Product[] = [
@@ -471,7 +471,7 @@ const supplies: Product[] = [
     craft: "lino",
     motif: "chai",
     price: 350,
-    summary: "Water-based ink in the colours we print with. Dries in an hour and cleans up with water.",
+    summary: "Water-based ink in black, grey or white. Dries in an hour and cleans up with water.",
     details: [
       ["Volume", "75 ml tube"],
       ["Base", "Water-based, non-toxic"],

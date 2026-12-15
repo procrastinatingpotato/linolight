@@ -8,8 +8,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Once enough is cut away the block peels off like a pulled print.
  */
 
-const INK = "#1F2A5C";
-const LINO = "#B49A76";
+const INK = "#141414";
+const LINO = "#A8A49C";
 const CELL = 22;
 const FINISH_AT = 0.28;
 
@@ -361,9 +361,9 @@ export function CarveCover({
           {!touch && (
             <div ref={toolRef} className="carve__tool">
               <svg viewBox="0 0 64 64" width="64" height="64">
-                <path d="M4 4 L14 6 L12 14 Z" fill="#E6E0D2" />
-                <path d="M13 7 L40 34 L34 40 L7 13 Z" fill="#C9CCD6" stroke="#141B3D" strokeWidth="1" />
-                <path d="M34 30 L60 56 Q62 62 56 60 L30 34 Z" fill="#B46A3A" stroke="#5E3317" strokeWidth="1.2" />
+                <path d="M4 4 L14 6 L12 14 Z" fill="#ECE9E2" />
+                <path d="M13 7 L40 34 L34 40 L7 13 Z" fill="#D9D6CF" stroke="#000000" strokeWidth="1" />
+                <path d="M34 30 L60 56 Q62 62 56 60 L30 34 Z" fill="#6B6B6B" stroke="#3A3A3A" strokeWidth="1.2" />
               </svg>
             </div>
           )}

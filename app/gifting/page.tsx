@@ -17,7 +17,7 @@ const offers = [
   {
     motif: "lotus" as const,
     title: "Weddings",
-    text: "Invitation inserts, thank-you cards, return-gift totes and candles printed from one design, in your colours where the inks allow.",
+    text: "Invitation inserts, thank-you cards, return-gift totes and candles printed from one design, in black ink on the paper or cloth you choose.",
   },
   {
     motif: "chai" as const,

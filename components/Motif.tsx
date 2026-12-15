@@ -7,9 +7,9 @@ export type MotifId = "chai" | "rickshaw" | "marigold" | "lotus" | "umbrella" | 
 
 export type Inks = { ink: string; accent: string; paper: string };
 
-export const INDIGO = "#1F2A5C";
-export const MADDER = "#C8502A";
-export const PAPER = "#FBFAF6";
+export const INDIGO = "#141414";
+export const MADDER = "#141414";
+export const PAPER = "#FBFAF7";
 
 export const defaultInks: Inks = { ink: INDIGO, accent: MADDER, paper: PAPER };
 
