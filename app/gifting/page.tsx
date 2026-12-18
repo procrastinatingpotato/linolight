@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Motif } from "@/components/Motif";
-import { CutLine } from "@/components/Bits";
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
@@ -10,17 +8,14 @@ export const metadata: Metadata = {
 
 const offers = [
   {
-    motif: "marigold" as const,
     title: "Festival and corporate gifts",
     text: "Card sets, candles, totes and gift boxes for your team or clients, with your message on a printed card. Best ordered by early September for Diwali.",
   },
   {
-    motif: "lotus" as const,
     title: "Weddings",
     text: "Invitation inserts, thank-you cards, return-gift totes and candles printed from one design, in black ink on the paper or cloth you choose.",
   },
   {
-    motif: "chai" as const,
     title: "A block of your own",
     text: "A custom carving of your logo, home or a favourite place, printed on whatever you choose. The block is yours to keep.",
   },
@@ -37,7 +32,6 @@ export default function GiftingPage() {
             Small-batch orders for companies, families and events. Tell us what you have in mind and we&apos;ll reply with
             ideas, a timeline and a quote.
           </p>
-          <CutLine />
         </div>
       </div>
 
@@ -49,7 +43,6 @@ export default function GiftingPage() {
           <div className="offer-grid">
             {offers.map((o) => (
               <article key={o.title} className="offer">
-                <Motif id={o.motif} />
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
               </article>

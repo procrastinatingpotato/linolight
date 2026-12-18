@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Motif } from "@/components/Motif";
-import { CarveReveal } from "@/components/CarveReveal";
-import { CutLine, StepIcon, steps } from "@/components/Bits";
+import { steps } from "@/components/Bits";
 
 export const metadata: Metadata = {
   title: "How it's made",
   description: "How a Lino & Light design goes from sketch to carved block to hand-pulled print on paper, cloth and candle labels.",
 };
-
-const block = { ink: "#3A3A3A", accent: "#3A3A3A", paper: "#A8A49C" };
 
 export default function HowPage() {
   return (
@@ -22,12 +18,11 @@ export default function HowPage() {
             Linocut is a relief print. Whatever is carved away stays the colour of the paper; whatever is left standing
             takes the ink.
           </p>
-          <CutLine />
         </div>
       </div>
 
       <section className="section" aria-labelledby="mirror-title">
-        <div className="wrap split">
+        <div className="wrap">
           <div className="prose">
             <p className="eyebrow">The block is a mirror</p>
             <h2 id="mirror-title">Everything is carved backwards</h2>
@@ -37,27 +32,10 @@ export default function HowPage() {
             </p>
             <p>That is also why no two prints are exactly alike. The ink, the pressure and the paper all change a little each time.</p>
           </div>
-          <div className="mirror-demo">
-            <figure>
-              <CarveReveal className="block" ink="#6B6B6B" passes={6}>
-                <Motif id="rickshaw" inks={block} mirrored label="The carved block, mirrored" />
-              </CarveReveal>
-              <figcaption>The carved block</figcaption>
-            </figure>
-            <span className="mirror-demo__arrow" aria-hidden="true">
-              →
-            </span>
-            <figure>
-              <div className="print">
-                <Motif id="rickshaw" label="The finished print" />
-              </div>
-              <figcaption>The finished print</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
-      <section className="section section--ink" aria-labelledby="steps-title">
+      <section className="section" aria-labelledby="steps-title">
         <div className="wrap">
           <div className="section__head">
             <h2 id="steps-title">From sketch to signed print</h2>
@@ -66,7 +44,6 @@ export default function HowPage() {
           <ol className="steps">
             {steps.map((s, i) => (
               <li key={s.id} className="step">
-                <StepIcon id={s.id} />
                 <span className="step__num">0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

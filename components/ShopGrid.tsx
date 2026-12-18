@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { candleRange, collections, shopProducts, shopTypes, typeNames } from "@/lib/products";
-import { ProductCard } from "./ProductCard";
+import { ProductList } from "./ProductCard";
 
 const sorts = [
   { id: "featured", label: "Featured" },
@@ -79,11 +79,7 @@ export function ShopGrid() {
       </p>
 
       {list.length ? (
-        <div className="grid" key={`${collection}-${type}-${sort}`}>
-          {list.map((p, i) => (
-            <ProductCard key={p.slug} product={p} index={i} />
-          ))}
-        </div>
+        <ProductList items={list} key={`${collection}-${type}-${sort}`} />
       ) : (
         <div className="empty">
           <p>Nothing carved in that combination yet.</p>

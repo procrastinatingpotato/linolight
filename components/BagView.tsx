@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./Cart";
-import { ProductArt } from "./ProductArt";
 import { QtyStepper } from "./QtyStepper";
 import { rupees } from "@/lib/products";
 import { site, whatsappLink } from "@/lib/site";
@@ -36,9 +35,6 @@ export function BagView() {
         <ul className="bag__lines">
           {lines.map((l) => (
             <li key={l.key} className="line">
-              <Link href={`/shop/${l.slug}`} className="line__art">
-                <ProductArt type={l.product.type} motif={l.product.motif} variant={l.variant} />
-              </Link>
               <div className="line__info">
                 <Link href={`/shop/${l.slug}`} className="line__name">
                   {l.product.name}

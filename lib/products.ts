@@ -1,4 +1,5 @@
-import type { MotifId } from "@/components/Motif";
+/** The six carved designs. Products keep this so your own images can be matched to them later. */
+export type MotifId = "chai" | "rickshaw" | "marigold" | "lotus" | "umbrella" | "peacock";
 
 export type ProductType =
   // finished pieces

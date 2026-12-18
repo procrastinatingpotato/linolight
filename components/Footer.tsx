@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="site-foot">
       <div className="wrap site-foot__grid">
         <div className="site-foot__brand">
-          <Link href="/" className="brand brand--light" aria-label="Lino & Light, home">
+          <Link href="/" className="brand" aria-label="Lino & Light, home">
             <Logo />
             <span className="brand__name">Lino &amp; Light</span>
           </Link>

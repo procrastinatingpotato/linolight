@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CutLine } from "@/components/Bits";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductList } from "@/components/ProductCard";
 import { PathOrder } from "@/components/Path";
 import { craftNames, suppliesFor, type Craft } from "@/lib/products";
 
@@ -36,21 +35,16 @@ function CraftSection({ craft }: { craft: Craft }) {
   const t = tips[craft];
   const id = craft === "lino" ? "lino" : "candles";
   return (
-    <section className={`section${craft === "candle" ? " section--glow" : ""} make-section`} id={id} aria-labelledby={`${id}-title`}>
+    <section className="section make-section" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="section__head">
           <div>
             <p className="eyebrow">{craft === "lino" ? "Carve" : "Pour"}</p>
             <h2 id={`${id}-title`}>{craftNames[craft].name}</h2>
-            <CutLine />
           </div>
           <p>{craftNames[craft].story}</p>
         </div>
-        <div className="grid">
-          {items.map((p, i) => (
-            <ProductCard key={p.slug} product={p} index={i} />
-          ))}
-        </div>
+        <ProductList items={items} />
         <aside className="tips" aria-labelledby={`${id}-tips`}>
           <h3 id={`${id}-tips`}>{t.title}</h3>
           <ul>
@@ -83,7 +77,6 @@ export default function MakePage() {
               Candle-making supplies
             </Link>
           </p>
-          <CutLine />
         </div>
       </div>
       <PathOrder

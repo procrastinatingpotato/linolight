@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CutLine } from "@/components/Bits";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { rupees } from "@/lib/products";
 import { site } from "@/lib/site";
@@ -17,7 +16,6 @@ export default function ContactPage() {
           <p className="eyebrow">Contact</p>
           <h1>Say hello to the studio</h1>
           <p className="lede">Questions about an order, a print or a collaboration? Write to us and we&apos;ll reply within two working days.</p>
-          <CutLine />
         </div>
       </div>
 

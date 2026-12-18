@@ -28,9 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
         />
-        <noscript>
-          <style>{`.carve__cover,.carve__skip,.reveal__block{display:none!important}`}</style>
-        </noscript>
       </head>
       <body>
         <a href="#main" className="skip-link">

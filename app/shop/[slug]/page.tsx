@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductBuy } from "@/components/AddToBag";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductList } from "@/components/ProductCard";
 import { collections, craftNames, getProduct, products, typeLabel } from "@/lib/products";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -78,11 +78,7 @@ export default async function ProductPage({ params }: Params) {
             <div className="section__head">
               <h2 id="more-title">{craft ? `More ${craft.name.toLowerCase()}` : `More from ${home.name}`}</h2>
             </div>
-            <div className="grid">
-              {more.map((p, i) => (
-                <ProductCard key={p.slug} product={p} index={i} />
-              ))}
-            </div>
+            <ProductList items={more} />
           </div>
         </section>
       )}
